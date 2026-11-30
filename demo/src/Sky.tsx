@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { useMemo, useRef, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { CircadianScheduleMinutes, Phase } from "@shiftbloom-studio/circadian-ui";
 import { BAND, PHASES, SKY } from "./palette";

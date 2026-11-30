@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** Imprint and privacy policy in English and German. Operator details come from the LEGAL var; nothing personal is hardcoded. */
 
 export type LegalInfo = {

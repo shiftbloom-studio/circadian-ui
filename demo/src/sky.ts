@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /**
  * Sunrise and sunset for the demo cities, calculated in the browser with the sunrise equation
  * (accurate to a minute or two, which is plenty for picking a theme). circadian-ui itself does not

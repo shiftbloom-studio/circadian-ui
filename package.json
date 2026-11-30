@@ -19,7 +19,7 @@
     "type": "git",
     "url": "git+https://github.com/shiftbloom-studio/circadian-ui.git"
   },
-  "license": "AGPL-3.0-or-later",
+  "license": "MIT",
   "author": "",
   "publishConfig": {
     "access": "public",
