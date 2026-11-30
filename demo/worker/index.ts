@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** Serves the demo build from static assets. The Worker only adds the legal pages, the font proxy and security headers. */
 import { handleFonts } from "./fonts";
 import { LEGAL_PATHS, legalPage, parseLegal } from "./legal";

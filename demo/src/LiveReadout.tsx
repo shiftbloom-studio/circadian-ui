@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import { useEffect, useState } from "react";
 import { getSystemPreferences, resolveAccessibility, subscribeSystemPreferences, useCircadian, type SystemPreferences } from "@shiftbloom-studio/circadian-ui";
 import { hhmm, minutesOf } from "./sky";

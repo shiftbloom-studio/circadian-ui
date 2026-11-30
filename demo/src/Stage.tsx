@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 import type { CSSProperties } from "react";
 import { cssVarMap, tokensToCssVars, type CircadianTokens, type Phase } from "@shiftbloom-studio/circadian-ui";
 

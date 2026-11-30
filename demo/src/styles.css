@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* SPDX-License-Identifier: MIT */
 /* Every color on this page comes from circadian-ui's --cui-* variables, which App writes onto <body>
    for the simulated time. The sky behind the hero is the only scenery that isn't a token. */
 :root {

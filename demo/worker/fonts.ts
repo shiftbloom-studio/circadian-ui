@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 /** Self-hosted fonts: visitors only talk to this site's own origin, never to Fontshare or jsDelivr. */
 
 const FONT_CSS =
