@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+### Minor Changes
+
+- 7b44838: Require Node.js 26 or newer (`engines.node` is now `>=26`).
+
 ## 0.3.0
 
 ### Minor Changes
