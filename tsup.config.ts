@@ -16,6 +16,10 @@ export default defineConfig([
     entry: {
       index: "src/index.ts"
     },
+    // The provider and hooks are client code. Without this directive, importing them from a
+    // Next.js server component fails to build. The Rollup tree-shaking pass would strip it.
+    banner: { js: '"use client";' },
+    treeshake: false,
     clean: true
   },
   {

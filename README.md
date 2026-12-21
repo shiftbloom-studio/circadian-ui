@@ -56,7 +56,7 @@ import { CircadianProvider, CircadianScript } from "@shiftbloom-studio/circadian
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <CircadianScript />
         <CircadianProvider>{children}</CircadianProvider>
@@ -65,6 +65,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   );
 }
 ```
+
+`CircadianScript` sets the phase on `<html>` before React hydrates, so `<html>` needs `suppressHydrationWarning`.
+
+The package is a client entry point. If your `config` contains a function such as `sunTimesProvider`, render `CircadianProvider` from your own `"use client"` component, because server components can't pass functions to it. To call `createInlineScript` or `resolveInitialPhase` on the server, import them from `@shiftbloom-studio/circadian-ui/server`.
 
 ### Pages Router
 
