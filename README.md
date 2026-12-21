@@ -51,20 +51,29 @@ export function App({ children }: { children: React.ReactNode }) {
 
 ```tsx
 // app/layout.tsx
+import { Suspense } from "react";
 import "./globals.css";
 import { CircadianProvider, CircadianScript } from "@shiftbloom-studio/circadian-ui";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
         <CircadianScript />
-        <CircadianProvider>{children}</CircadianProvider>
+        <Suspense>
+          <CircadianProvider>{children}</CircadianProvider>
+        </Suspense>
       </body>
     </html>
   );
 }
 ```
+
+The provider reads the current time. With `cacheComponents: true`, Next.js only builds that inside `<Suspense>`.
+
+`CircadianScript` sets the phase on `<html>` before React hydrates, so `<html>` needs `suppressHydrationWarning`.
+
+The package is a client entry point. If your `config` contains a function such as `sunTimesProvider`, render `CircadianProvider` from your own `"use client"` component, because server components can't pass functions to it. To call `createInlineScript` or `resolveInitialPhase` on the server, import them from `@shiftbloom-studio/circadian-ui/server`.
 
 ### Pages Router
 
