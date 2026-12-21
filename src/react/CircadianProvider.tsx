@@ -89,12 +89,15 @@ const computeNextChange = (
   return computeNextTransition(date, config.schedule);
 };
 
+// One shared object: a new default on every render would re-run the effects endlessly.
+const emptyConfig: CircadianConfig = {};
+
 export interface CircadianProviderProps {
   config?: CircadianConfig;
   children: ReactNode;
 }
 
-export const CircadianProvider = ({ config = {}, children }: CircadianProviderProps) => {
+export const CircadianProvider = ({ config = emptyConfig, children }: CircadianProviderProps) => {
   const storageKey = config.storageKey;
   const shouldPersist = config.persist !== false;
   const [systemPrefs, setSystemPrefs] = useState<SystemPreferences>(getInitialSystemPreferences);
