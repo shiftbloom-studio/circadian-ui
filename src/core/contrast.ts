@@ -67,41 +67,84 @@ const adjustLightness = (value: string, delta: number): string => {
   return `${h} ${s} ${lightness}%`;
 };
 
+const lightnessStep = 2;
+
+const moveUntilReadable = (
+  value: string,
+  other: string,
+  step: number,
+  options: ContrastOptions
+): string => {
+  let current = value;
+  for (let i = 0; i < options.maxIterations; i += 1) {
+    if (contrastRatio(current, other) >= options.minimumRatio) {
+      return current;
+    }
+    current = adjustLightness(current, step);
+  }
+  return current;
+};
+
+const black = "0 0% 0%";
+const white = "0 0% 100%";
+
+interface Pair {
+  background: string;
+  foreground: string;
+}
+
+/**
+ * Moves the foreground away from the background. Text that is already white or
+ * black can run out of room before it reaches the ratio. Then a fill (accent,
+ * destructive) moves instead, so a red button keeps its white label. Page
+ * surfaces never move; their text switches to the other end of the scale.
+ */
 const ensurePairContrast = (
   background: string,
   foreground: string,
-  options: ContrastOptions
-): string => {
-  let current = foreground;
-  if (contrastRatio(current, background) >= options.minimumRatio) {
-    return current;
+  options: ContrastOptions,
+  isFill = false
+): Pair => {
+  const isReadable = (fg: string, bg: string) => contrastRatio(fg, bg) >= options.minimumRatio;
+  if (isReadable(foreground, background)) {
+    return { background, foreground };
   }
 
-  const foregroundLum = relativeLuminance(foreground);
-  const backgroundLum = relativeLuminance(background);
-  const moveDarker = foregroundLum < backgroundLum;
-  const step = moveDarker ? -2 : 2;
+  const moveDarker = relativeLuminance(foreground) < relativeLuminance(background);
+  const step = moveDarker ? -lightnessStep : lightnessStep;
+  const limit = moveDarker ? black : white;
 
-  for (let i = 0; i < options.maxIterations; i += 1) {
-    current = adjustLightness(current, step);
-    if (contrastRatio(current, background) >= options.minimumRatio) {
-      return current;
+  if (isReadable(limit, background)) {
+    return { background, foreground: moveUntilReadable(foreground, background, step, options) };
+  }
+
+  if (isFill) {
+    const fill = moveUntilReadable(background, limit, -step, options);
+    if (isReadable(limit, fill)) {
+      return { background: fill, foreground: limit };
     }
   }
 
-  return current;
+  const opposite = moveDarker ? white : black;
+  const best =
+    contrastRatio(opposite, background) > contrastRatio(limit, background) ? opposite : limit;
+  return { background, foreground: best };
 };
 
 export const ensureContrast = (
   tokens: CircadianTokens,
   options: ContrastOptions
 ): CircadianTokens => {
+  const accent = ensurePairContrast(tokens.accent, tokens.accentFg, options, true);
+  const destructive = ensurePairContrast(tokens.destructive, tokens.destructiveFg, options, true);
   return {
     ...tokens,
-    fg: ensurePairContrast(tokens.bg, tokens.fg, options),
-    mutedFg: ensurePairContrast(tokens.muted, tokens.mutedFg, options),
-    cardFg: ensurePairContrast(tokens.card, tokens.cardFg, options),
-    accentFg: ensurePairContrast(tokens.accent, tokens.accentFg, options),
-    destructiveFg: ensurePairContrast(tokens.destructive, tokens.destructiveFg, options)
+    fg: ensurePairContrast(tokens.bg, tokens.fg, options).foreground,
+    mutedFg: ensurePairContrast(tokens.muted, tokens.mutedFg, options).foreground,
+    cardFg: ensurePairContrast(tokens.card, tokens.cardFg, options).foreground,
+    accent: accent.background,
+    accentFg: accent.foreground,
+    destructive: destructive.background,
+    destructiveFg: destructive.foreground
   };
 };

@@ -12,7 +12,7 @@ export const defaultTokens: Record<Phase, CircadianTokens> = {
     ring: "20 65% 45%",
     accent: "20 80% 92%",
     accentFg: "20 40% 30%",
-    destructive: "0 74% 55%",
+    destructive: "0 74% 53%",
     destructiveFg: "0 0% 100%"
   },
   day: {
@@ -26,7 +26,7 @@ export const defaultTokens: Record<Phase, CircadianTokens> = {
     ring: "220 65% 45%",
     accent: "220 90% 95%",
     accentFg: "220 45% 30%",
-    destructive: "0 72% 55%",
+    destructive: "0 72% 53%",
     destructiveFg: "0 0% 100%"
   },
   dusk: {
@@ -40,7 +40,7 @@ export const defaultTokens: Record<Phase, CircadianTokens> = {
     ring: "32 70% 60%",
     accent: "32 55% 25%",
     accentFg: "32 70% 85%",
-    destructive: "0 70% 55%",
+    destructive: "0 70% 54%",
     destructiveFg: "0 0% 100%"
   },
   night: {
@@ -54,7 +54,7 @@ export const defaultTokens: Record<Phase, CircadianTokens> = {
     ring: "210 80% 60%",
     accent: "210 35% 20%",
     accentFg: "210 50% 90%",
-    destructive: "0 65% 55%",
+    destructive: "0 65% 54%",
     destructiveFg: "0 0% 100%"
   }
 };
