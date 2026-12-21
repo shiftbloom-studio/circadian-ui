@@ -1,4 +1,7 @@
 import { contrastRatio, ensureContrast } from "../src/core/contrast";
+import { defaultAccessibility, defaultColorSchemeBias } from "../src/core/resolve";
+import { applyColorSchemeBias, defaultTokens } from "../src/core/tokens";
+import type { CircadianTokens, Phase } from "../src/core/types";
 
 const baseTokens = {
   bg: "0 0% 100%",
@@ -26,5 +29,38 @@ describe("ensureContrast", () => {
     expect(contrastRatio(adjusted.fg, adjusted.bg)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(adjusted.cardFg, adjusted.card)).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(adjusted.mutedFg, adjusted.muted)).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("default tokens", () => {
+  const phases = Object.keys(defaultTokens) as Phase[];
+  const pairs: [keyof CircadianTokens, keyof CircadianTokens][] = [
+    ["bg", "fg"],
+    ["muted", "mutedFg"],
+    ["card", "cardFg"],
+    ["accent", "accentFg"],
+    ["destructive", "destructiveFg"]
+  ];
+
+  // The inline script and the Tailwind plugin ship these without ensureContrast.
+  it.each(phases)("are readable as shipped in %s", (phase) => {
+    const tokens = defaultTokens[phase];
+    for (const [bg, fg] of pairs) {
+      expect(contrastRatio(tokens[fg], tokens[bg])).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each(
+    phases.flatMap((phase) =>
+      (["no-preference", "light", "dark"] as const).flatMap((scheme) =>
+        [4.5, 7].map((minimumRatio) => ({ phase, scheme, minimumRatio }))
+      )
+    )
+  )("reach $minimumRatio in $phase with scheme $scheme", ({ phase, scheme, minimumRatio }) => {
+    const biased = applyColorSchemeBias(defaultTokens[phase], scheme, defaultColorSchemeBias);
+    const tokens = ensureContrast(biased, { ...defaultAccessibility, minimumRatio });
+    for (const [bg, fg] of pairs) {
+      expect(contrastRatio(tokens[fg], tokens[bg])).toBeGreaterThanOrEqual(minimumRatio);
+    }
   });
 });

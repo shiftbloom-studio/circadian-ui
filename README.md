@@ -322,7 +322,7 @@ interface CircadianConfig {
 
 ## Accessibility notes
 
-Circadian UI nudges foreground tokens until they meet your configured contrast ratio. You can tune ratios for normal and large text via `accessibility.minimumRatio` and `accessibility.largeTextRatio`.
+Circadian UI nudges foreground tokens until they meet your configured contrast ratio. If the text on an accent or destructive fill is already pure white or black, the fill moves instead. You can tune ratios for normal and large text via `accessibility.minimumRatio` and `accessibility.largeTextRatio`.
 
 ---
 
