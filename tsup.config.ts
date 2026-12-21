@@ -10,6 +10,8 @@ const shared = {
   external: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime"]
 } as const;
 
+// Both configs run at the same time, so neither may clean `dist`: it would sometimes delete the
+// other one's type declarations. `npm run build` cleans first.
 export default defineConfig([
   {
     ...shared,
@@ -20,7 +22,7 @@ export default defineConfig([
     // Next.js server component fails to build. The Rollup tree-shaking pass would strip it.
     banner: { js: '"use client";' },
     treeshake: false,
-    clean: true
+    clean: false
   },
   {
     ...shared,

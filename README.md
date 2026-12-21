@@ -51,6 +51,7 @@ export function App({ children }: { children: React.ReactNode }) {
 
 ```tsx
 // app/layout.tsx
+import { Suspense } from "react";
 import "./globals.css";
 import { CircadianProvider, CircadianScript } from "@shiftbloom-studio/circadian-ui";
 
@@ -59,12 +60,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body>
         <CircadianScript />
-        <CircadianProvider>{children}</CircadianProvider>
+        <Suspense>
+          <CircadianProvider>{children}</CircadianProvider>
+        </Suspense>
       </body>
     </html>
   );
 }
 ```
+
+The provider reads the current time. With `cacheComponents: true`, Next.js only builds that inside `<Suspense>`.
 
 `CircadianScript` sets the phase on `<html>` before React hydrates, so `<html>` needs `suppressHydrationWarning`.
 

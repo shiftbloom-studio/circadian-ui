@@ -55,7 +55,7 @@
     "react-dom": ">=18"
   },
   "scripts": {
-    "build": "tsup",
+    "build": "npm run clean && tsup",
     "dev": "tsup --watch",
     "clean": "node scripts/clean.mjs",
     "changeset": "changeset",
