@@ -266,8 +266,7 @@ export function App() {
             <h2 id="contrast-h">Pick a bad color on purpose</h2>
             <p>
               Drag the slider until the reminder is hard to read. The left box shows the token as you wrote it. The right
-              one is what circadian-ui puts on the page: it walks the lightness in 2% steps until the pair clears your
-              target, and stops after 24 tries.
+              one is what circadian-ui puts on the page: it walks the lightness in 2% steps toward your target.
             </p>
           </div>
           <ContrastLab base={sim.base} phase={sim.phase} />
@@ -276,7 +275,7 @@ export function App() {
         <section className="band" aria-labelledby="live-h">
           <div className="band-head wide">
             <span className="mono kicker">running on your device</span>
-            <h2 id="live-h">This part isn't simulated</h2>
+            <h2 id="live-h">This part runs on your own clock</h2>
             <p>
               A real CircadianProvider, with persist set to false so it stores nothing. It reads your clock and your
               system's contrast setting, exactly as it would inside your app.
